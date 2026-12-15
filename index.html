@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أمان الويب | الشهادات الرقمية والتوقيع الرقمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<!-- ===== الشريط العلوي ===== -->
+<header class="top">
+  <div class="brand">
+    <span class="logo">🔐</span>
+    <div>
+      <b>أمان الويب</b>
+      <small>البكالوريا المصرية • مشروع مادة البرمجة</small>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="الصفحات">
+    <button data-page="learn" class="on">📘 الشرح</button>
+    <button data-page="lab">🧪 المعمل</button>
+    <button data-page="game">🎮 اللعبة</button>
+    <button data-page="card">🖨️ البطاقة</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- =================== صفحة الشرح =================== -->
+  <section class="page on" id="page-learn">
+    <div class="learn-grid">
+
+      <aside class="toc">
+        <div class="toc-head">
+          <span>فهرس الشرح</span>
+          <small id="tocCount">0 / 7</small>
+        </div>
+        <div class="bar"><div id="tocFill"></div></div>
+        <div class="toc-list" id="tocList"></div>
+      </aside>
+
+      <div class="chap-wrap">
+
+        <!-- 0 -->
+        <section class="chap on" data-icon="❓" data-title="الأسئلة والفكرة">
+          <h2 class="grad">ما المطلوب؟ ولماذا؟</h2>
+          <div class="grid two">
+            <article class="box">
+              <span class="tag">السؤال الكتابي</span>
+              <p>اشرح دور الشهادات الرقمية وسلطات التصديق (CA) في إثبات هوية الموقع، وماذا تعني علامة القفل؟</p>
+            </article>
+            <article class="box">
+              <span class="tag t2">السؤال العملي (طالب 3)</span>
+              <p>اشرح دور الشهادات الرقمية والسلطات المصدّقة والتوقيع الرقمي في إثبات هوية الموقع، مع إعداد ملصق أو بطاقة معلومات من صفحة واحدة.</p>
+            </article>
+          </div>
+          <div class="callout">
+            <b>💡 الفكرة ببساطة</b>
+            <p>بياناتك تعبر شبكات كثيرة لا تعرف من يتحكم فيها. والتشفير وحده لا يكفي، فقد تشفّر رسالتك ممتازًا ثم ترسلها لطرف منتحل. لذلك لا بد أن يثبت الموقع هويته أولًا، وهذا دور الشهادات الرقمية.</p>
+          </div>
+          <p class="gist">الخلاصة: التشفير يحمي الرسالة، والمصادقة تحدد لمن ترسلها.</p>
+        </section>
+
+        <!-- 1 -->
+        <section class="chap" data-icon="🪪" data-title="الشهادة الرقمية">
+          <h2 class="grad">الشهادة الرقمية</h2>
+          <p>هي بطاقة هوية إلكترونية للموقع، تربط اسم النطاق بمفتاحه العام وتحمل توقيع جهة موثوقة. اضغط على أي حقل لتعرف معناه:</p>
+          <div class="grid two">
+            <article class="cert">
+              <header>📜 شهادة رقمية (نموذج)</header>
+              <ul id="certFields"></ul>
+            </article>
+            <div class="info" id="fieldInfo">اضغط على أي حقل من الشهادة لتظهر شرحه هنا.</div>
+          </div>
+          <p class="gist">الخلاصة: الشهادة تربط اسم الموقع بمفتاحه.</p>
+        </section>
+
+        <!-- 2 -->
+        <section class="chap" data-icon="🏛️" data-title="سلطة التصديق (CA)">
+          <h2 class="grad">سلطة التصديق (CA)</h2>
+          <p>هي طرف ثالث موثوق يتحقق من أن طالب الشهادة يتحكم فعلًا في النطاق، ثم يوقّع شهادته بمفتاحه الخاص. تأتي المتصفحات وأنظمة التشغيل بقائمة جاهزة من هذه الجهات، وإذا سُرقت شهادة تستطيع الجهة إلغاءها.</p>
+          <div class="box">
+            <h3>مستويات التحقق من الهوية</h3>
+            <div class="chips" id="levelChips">
+              <button class="chip on" data-lv="dv">DV</button>
+              <button class="chip" data-lv="ov">OV</button>
+              <button class="chip" data-lv="ev">EV</button>
+            </div>
+            <div class="info" id="levelInfo"></div>
+          </div>
+          <p class="gist">الخلاصة: لولا الجهة الموثوقة لأصدر أي شخص شهادة لنفسه.</p>
+        </section>
+
+        <!-- 3 -->
+        <section class="chap" data-icon="🔗" data-title="سلسلة الثقة">
+          <h2 class="grad">سلسلة الثقة</h2>
+          <p>المتصفح لا يعرف آلاف الجهات واحدة واحدة. عنده قائمة جذور موثوقة، ويمشي على السلسلة: شهادة الموقع ← جهة وسيطة ← جهة جذرية. اضغط على حلقة، أو ابدأ الفحص.</p>
+          <div class="chain">
+            <button class="node" data-n="0"><span>🏛️</span><b>جهة جذرية</b><small>Root CA</small></button>
+            <button class="node" data-n="1"><span>🏢</span><b>جهة وسيطة</b><small>Intermediate</small></button>
+            <button class="node" data-n="2"><span>🌐</span><b>شهادة الموقع</b><small>Leaf</small></button>
+          </div>
+          <div class="info" id="chainInfo">اضغط على أي حلقة.</div>
+          <ol class="log" id="chainLog"></ol>
+          <div class="row">
+            <button class="btn" id="chainRun">▶ ابدأ فحص المتصفح</button>
+            <button class="btn ghost" id="chainReset">إعادة</button>
+          </div>
+          <p class="gist">الخلاصة: لو فشلت أي حلقة يظهر تحذير ولا يظهر القفل.</p>
+        </section>
+
+        <!-- 4 -->
+        <section class="chap" data-icon="✍️" data-title="التوقيع الرقمي">
+          <h2 class="grad">التوقيع الرقمي</h2>
+          <p>هو بصمة رقمية تُنتَج من محتوى الرسالة ومن المفتاح الخاص للموقّع. أي تغيير في الرسالة ولو حرفًا واحدًا يغيّر البصمة فيفشل التحقق. وبنفس الفكرة توقّع سلطة التصديق الشهادات.</p>
+          <div class="steps3">
+            <div><i>1</i><b>تلخيص</b><span>تُحوَّل الرسالة إلى بصمة (Hash) قصيرة.</span></div>
+            <div><i>2</i><b>توقيع</b><span>تُوقَّع البصمة بالمفتاح الخاص للمرسل.</span></div>
+            <div><i>3</i><b>تحقق</b><span>المستلم يتحقق منها بالمفتاح العام ويقارن البصمة.</span></div>
+          </div>
+          <div class="row">
+            <button class="btn" data-open-lab="sign">جرّبه بنفسك في المعمل ←</button>
+          </div>
+          <p class="gist">الخلاصة: التوقيع يثبت مصدر الرسالة ويكشف أي تعديل.</p>
+        </section>
+
+        <!-- 5 -->
+        <section class="chap" data-icon="🔒" data-title="ماذا يعني القفل؟">
+          <h2 class="grad">ماذا تعني علامة القفل؟</h2>
+          <p>اختر حالة وشاهد ما يعرضه المتصفح:</p>
+          <div class="chips" id="lockChips">
+            <button class="chip on" data-s="secure">شهادة سليمة</button>
+            <button class="chip" data-s="expired">منتهية</button>
+            <button class="chip" data-s="mismatch">نطاق مختلف</button>
+            <button class="chip" data-s="self">موقّعة ذاتيًا</button>
+            <button class="chip" data-s="http">بدون HTTPS</button>
+          </div>
+          <div class="browser">
+            <div class="addr"><span id="lockIcon">🔒</span><span id="lockUrl" dir="ltr"></span></div>
+            <div class="res" id="lockRes">
+              <h3 id="lockTitle"></h3>
+              <p id="lockText"></p>
+              <p class="note" id="lockNote"></p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="yes"><h4>🔒 القفل يعني</h4><ul><li>الاتصال مشفّر</li><li>الشهادة صالحة ومن جهة موثوقة</li><li>النطاق يطابق الشهادة</li></ul></div>
+            <div class="no"><h4>🚫 القفل لا يعني</h4><ul><li>أن الموقع صادق</li><li>أنه بعيد عن التصيّد</li><li>أن بياناتك ستُحفظ بأمان لاحقًا</li></ul></div>
+          </div>
+          <p class="gist">الخلاصة: القفل يحمي الطريق لا الوجهة.</p>
+        </section>
+
+        <!-- 6 -->
+        <section class="chap" data-icon="🏁" data-title="الخلاصة">
+          <h2 class="grad">الخلاصة</h2>
+          <ol class="sum">
+            <li>الشهادة الرقمية تربط اسم الموقع بمفتاحه العام.</li>
+            <li>سلطة التصديق توقّع الشهادة بعد التحقق من صاحب النطاق.</li>
+            <li>المتصفح يتحقق من سلسلة التوقيعات حتى جذر موثوق.</li>
+            <li>التوقيع الرقمي يثبت المصدر ويكشف أي تعديل.</li>
+            <li>القفل دليل على سلامة الاتصال، وليس دليلًا على أمانة الموقع.</li>
+          </ol>
+          <div class="row">
+            <button class="btn" data-open="game">🎮 العب لعبة المحقق</button>
+            <button class="btn ghost" data-open="card">🖨️ بطاقة المعلومات</button>
+          </div>
+        </section>
+
+        <div class="chap-nav">
+          <button class="btn ghost" id="chPrev">→ السابق</button>
+          <span id="chPos">1 / 7</span>
+          <button class="btn" id="chNext">التالي ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== صفحة المعمل =================== -->
+  <section class="page" id="page-lab">
+    <h2 class="vt grad">المعمل التفاعلي</h2>
+    <div class="seg" id="labSeg">
+      <button class="on" data-lab="cert">🪪 فاحص الشهادة</button>
+      <button data-lab="sign">✍️ معمل التوقيع</button>
+    </div>
+
+    <div class="lab on" id="lab-cert">
+      <div class="grid two">
+        <div class="box stack">
+          <h3>الشهادة المحفوظة عند الموقع</h3>
+          <ul class="mini">
+            <li>النطاق: <b dir="ltr">bank.example.com</b></li>
+            <li>صالحة من <b>2026-01-15</b> إلى <b>2027-01-14</b></li>
+          </ul>
+          <label for="urlIn">العنوان الذي كتبته</label>
+          <input id="urlIn" dir="ltr" value="bank.example.com">
+          <label for="dateIn">تاريخ اليوم</label>
+          <input id="dateIn" type="date">
+          <label for="issuerSel">الجهة التي وقّعت الشهادة</label>
+          <select id="issuerSel">
+            <option value="trusted">جهة موجودة في قائمة المتصفح</option>
+            <option value="unknown">جهة غير معروفة / توقيع ذاتي</option>
+          </select>
+          <button class="btn" id="testBtn">افحص الشهادة</button>
+        </div>
+        <div class="box stack">
+          <h3>نتيجة فحص المتصفح</h3>
+          <ul class="checks" id="checkList"></ul>
+          <div class="verdict" id="certVerdict">اضغط «افحص الشهادة» لترى النتيجة.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab" id="lab-sign">
+      <div class="grid two">
+        <div class="box stack">
+          <h3>١) المرسل</h3>
+          <label for="msg">الرسالة</label>
+          <textarea id="msg" rows="3">تحويل 100 جنيه إلى حساب المدرسة</textarea>
+          <button class="btn" id="signBtn">✍️ وقّع الرسالة</button>
+          <dl class="out">
+            <dt>البصمة (Hash)</dt><dd id="hashOut" dir="ltr">—</dd>
+            <dt>التوقيع</dt><dd id="sigOut" dir="ltr">—</dd>
+          </dl>
+        </div>
+        <div class="box stack">
+          <h3>٢) المستلم</h3>
+          <label for="recv">الرسالة التي وصلت (يمكنك تعديلها)</label>
+          <textarea id="recv" rows="3" disabled></textarea>
+          <div class="row small">
+            <button class="chip" id="atkAmount" disabled>هجوم: غيّر المبلغ</button>
+            <button class="chip" id="atkSpace" disabled>هجوم: أضف مسافة</button>
+            <button class="chip" id="atkReset" disabled>استعد الأصل</button>
+          </div>
+          <button class="btn" id="verifyBtn" disabled>🔍 تحقّق من التوقيع</button>
+          <div class="verdict" id="verifyOut">وقّع رسالة أولًا.</div>
+          <p class="note" id="diffOut"></p>
+        </div>
+      </div>
+      <p class="note">محاكاة تعليمية مبسطة: في الواقع يُشفَّر ملخّص الرسالة بالمفتاح الخاص ويُفكّ بالمفتاح العام المرفق بالشهادة.</p>
+    </div>
+  </section>
+
+  <!-- =================== صفحة اللعبة =================== -->
+  <section class="page" id="page-game">
+    <h2 class="vt grad">🎮 لعبة المحقق</h2>
+
+    <div class="gscreen box center" id="gStart">
+      <div class="big">🕵️</div>
+      <h3>هل تستطيع كشف المواقع المزيّفة؟</h3>
+      <p>ستظهر لك مواقف بها أدلة عن الموقع. قرّر بسرعة: <b>أثق به</b> أم <b>مشبوه</b>؟</p>
+      <ul class="rules">
+        <li>❤️ معك 3 قلوب، وكل إجابة خاطئة تخصم قلبًا.</li>
+        <li>⏱️ لكل موقف 20 ثانية، والإجابة الأسرع تعطي نقاطًا أكثر.</li>
+        <li>🔥 كل إجابة صحيحة متتالية ترفع مكافأة السلسلة.</li>
+        <li>💡 التلميح يكشف دليلًا إضافيًا لكنه يخصم 5 نقاط.</li>
+      </ul>
+      <p class="best">أفضل نتيجة: <b id="bestScore">0</b></p>
+      <button class="btn big-btn" id="gGo">ابدأ اللعبة</button>
+    </div>
+
+    <div class="gscreen" id="gPlay" hidden>
+      <div class="hud">
+        <div class="hearts" id="hearts"></div>
+        <div>الموقف <b id="gRound">1</b>/<span id="gTotal">10</span></div>
+        <div>🔥 <b id="gStreak">0</b></div>
+        <div>⭐ <b id="gScore">0</b></div>
+      </div>
+      <div class="timer"><div id="timerFill"></div></div>
+      <article class="case" id="gCase"></article>
+    </div>
+
+    <div class="gscreen box center" id="gEnd" hidden></div>
+  </section>
+
+  <!-- =================== صفحة البطاقة =================== -->
+  <section class="page" id="page-card">
+    <h2 class="vt grad">بطاقة المعلومات (صفحة واحدة)</h2>
+    <div class="row">
+      <button class="btn" id="printBtn">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn ghost" id="copyBtn">📋 نسخ الملخص</button>
+    </div>
+
+    <article class="poster" id="posterCard">
+      <header>
+        <h3>كيف نثبت هوية الموقع؟</h3>
+        <p>الشهادة الرقمية + سلطة التصديق + التوقيع الرقمي</p>
+      </header>
+
+      <div class="flow">
+        <span>🌐 الموقع</span><b>←</b>
+        <span>📄 شهادة رقمية</span><b>←</b>
+        <span>🏛️ سلطة التصديق توقّعها</span><b>←</b>
+        <span>💻 المتصفح يتحقق</span><b>←</b>
+        <span>🔒 القفل</span>
+      </div>
+
+      <div class="pcols">
+        <div class="pc a">
+          <h4>📄 الشهادة الرقمية</h4>
+          <p>بطاقة هوية للموقع: النطاق + المفتاح العام + الجهة المصدِرة + مدة الصلاحية.</p>
+          <h4>🏛️ سلطة التصديق (CA)</h4>
+          <p>جهة موثوقة تتحقق من صاحب النطاق وتوقّع الشهادة، والمتصفح يثق بها مسبقًا.</p>
+          <h4>✍️ التوقيع الرقمي</h4>
+          <p>بصمة تثبت مصدر الرسالة وأنها لم تتغير، وأي تعديل يُبطل التحقق.</p>
+        </div>
+        <div class="pc b">
+          <h4>🔒 القفل يعني</h4>
+          <ul><li>الاتصال مشفّر</li><li>الشهادة صالحة ومن جهة موثوقة</li><li>النطاق يطابق الشهادة</li></ul>
+          <h4>🚫 القفل لا يعني</h4>
+          <ul><li>أن الموقع صادق</li><li>أنه بعيد عن التصيّد</li><li>أن بياناتك ستُحفظ بأمان لاحقًا</li></ul>
+        </div>
+      </div>
+
+      <div class="ptips">
+        <h4>✅ قبل أن تدخل بياناتك</h4>
+        <ol>
+          <li>اقرأ اسم النطاق حرفًا حرفًا.</li>
+          <li>لا تدخل من روابط الرسائل المشبوهة.</li>
+          <li>لا تتجاهل تحذير المتصفح.</li>
+          <li>اسأل: هل يحتاج هذا الموقع فعلًا لهذه البيانات؟</li>
+        </ol>
+      </div>
+
+      <footer>تنفيذ وتصميم: حازم عصام إمام • تحت إشراف: الأستاذ طارق عثمان</footer>
+    </article>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>تنفيذ وتصميم: <b>حازم عصام إمام</b></span>
+  <span>تحت إشراف: <b>الأستاذ طارق عثمان</b></span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
